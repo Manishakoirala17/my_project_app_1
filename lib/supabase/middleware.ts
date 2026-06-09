@@ -11,6 +11,8 @@ export const updateSession = async (request: NextRequest) => {
       cookies: {
         getAll() {
           return parseCookieHeader(request.headers.get('cookie') ?? '')
+            .filter((c) => c.value !== undefined)
+            .map((c) => ({ name: c.name, value: c.value as string }))
         },
         setAll(cookiesToSet) {
           cookiesToSet.forEach(({ name, value, options }) => {
